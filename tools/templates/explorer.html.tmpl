@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ab-srm-power-gate Interactive Explorer</title>
+  <style>
+    :root {
+      --bg: #0b1220; --card: #132238; --text: #f1f5f9;
+      --muted: #94a3b8; --accent: #f59e0b; --danger: #f87171; --ok: #34d399;
+      --border: #243b55;
+    }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--accent); }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .k { font-size: 0.85rem; color: var(--muted); }
+    .v { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .v.bad { color: var(--danger); }
+    .v.good { color: var(--ok); }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    button {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.active { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ab-srm-power-gate</h1>
+    <p class="sub">Zero-CDN interactive explorer backed directly by committed experiment receipts.</p>
+    <div class="grid" id="kpis"></div>
+    <div class="tabs">
+      <button class="active" onclick="showTab('peeking', this)">1. Peeking Inflation</button>
+      <button onclick="showTab('srm', this)">2. SRM Attrition Power</button>
+      <button onclick="showTab('power', this)">3. Power &amp; Type-M Exaggeration</button>
+    </div>
+    <div class="card" id="panel"></div>
+  </div>
+  <script>
+    const DATA = __EMBEDDED_DATA__;
+    const m = DATA.metrics;
+    document.getElementById("kpis").innerHTML = [
+      ["Daily Peeking FP", m.naive_peeking_fp_pct + "% (" + m.peeking_inflation_mult + "x)", "bad"],
+      ["O'Brien-Fleming FP", m.obf_fp_pct + "%", "good"],
+      ["5% Skew False Wins", m.naive_false_win_50_pct + "% -> " + m.gated_false_win_50_pct + "%", "good"],
+      ["1k/arm Type-M", m.type_m_1k + "x", "bad"],
+      ["Verified Suite", m.tests_total + " tests | " + m.coverage_line_pct + "%", "good"]
+    ].map(([k, v, cls]) => `<div class="card"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`).join("");
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const el = document.getElementById("panel");
+      if (name === "peeking") {
+        const e1 = DATA.exp1;
+        el.innerHTML = `<h2>Null A/A Peeking Inflation (${e1.num_simulations} Simulations, ${e1.num_peeks} Looks)</h2><table><thead><tr><th>Policy</th><th>False Positives</th><th>Type I Error</th></tr></thead><tbody><tr><td>fixed_horizon_single_look</td><td>${e1.fixed_horizon_fp_count}/${e1.num_simulations}</td><td>${e1.fixed_horizon_fp_pct}%</td></tr><tr><td>naive_daily_peeking</td><td>${e1.naive_peeking_fp_count}/${e1.num_simulations}</td><td>${e1.naive_peeking_fp_pct}%</td></tr><tr><td>obrien_fleming_sequential</td><td>${e1.obrien_fleming_fp_count}/${e1.num_simulations}</td><td>${e1.obrien_fleming_fp_pct}%</td></tr></tbody></table>`;
+      } else if (name === "srm") {
+        const rows = DATA.exp2.sweep.map(r =>
+          `<tr><td>${r.skew_pct}%</td><td>${r.srm_detection_power_pct}%</td><td>${r.naive_false_win_pct}%</td><td>${r.gated_false_win_pct}%</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>SRM Detection Power &amp; False-Win Suppression (N=20,000)</h2><table><thead><tr><th>Split Skew</th><th>SRM Power</th><th>Naive False Wins</th><th>Gated False Wins</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else {
+        const rows = DATA.exp3.sweep.map(r =>
+          `<tr><td>${r.users_per_arm.toLocaleString()}</td><td>${r.empirical_power_pct}%</td><td>+${r.mean_significant_lift_pct}%</td><td>${r.type_m_exaggeration_ratio}x</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Empirical Power &amp; Type-M Exaggeration (+5% True Lift, 80% Power = ${DATA.exp3.analytical_required_per_arm_80pct.toLocaleString()}/arm)</h2><table><thead><tr><th>Users / Arm</th><th>Empirical Power</th><th>Mean Sig Lift</th><th>Type-M Ratio</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+    }
+    showTab("peeking");
+  </script>
+</body>
+</html>

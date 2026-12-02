@@ -1,0 +1,17 @@
+{
+  "note": "Captured from real command stdout; replay paced by measured execution.",
+  "segments": [
+    {
+      "label": "Peeking inflation and SRM attrition guard audit",
+      "command": "python3 -m ab_srm_power_gate.cli audit --compare",
+      "exit_code": 0,
+      "wall_seconds": 0.128
+    },
+    {
+      "label": "Verify machine-checked receipts directly against README.md",
+      "command": "python3 tools/check_numbers.py",
+      "exit_code": 0,
+      "wall_seconds": 0.027
+    }
+  ]
+}
