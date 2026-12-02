@@ -83,8 +83,14 @@ class TestStatsCore(unittest.TestCase):
 
     def test_obrien_fleming_single_and_small_look_counts_work(self) -> None:
         self.assertAlmostEqual(obrien_fleming_boundary_p(1, 1, 0.05), 0.05, places=4)
-        self.assertLess(obrien_fleming_boundary_p(1, 3, 0.05), obrien_fleming_boundary_p(3, 3, 0.05))
-        self.assertLess(obrien_fleming_boundary_p(1, 5, 0.05), obrien_fleming_boundary_p(5, 5, 0.05))
+        self.assertLess(
+            obrien_fleming_boundary_p(1, 3, 0.05),
+            obrien_fleming_boundary_p(3, 3, 0.05),
+        )
+        self.assertLess(
+            obrien_fleming_boundary_p(1, 5, 0.05),
+            obrien_fleming_boundary_p(5, 5, 0.05),
+        )
 
     def test_obrien_fleming_rejects_invalid_look_or_alpha(self) -> None:
         with self.assertRaises(ValueError):
