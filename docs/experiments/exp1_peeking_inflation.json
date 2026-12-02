@@ -1,0 +1,15 @@
+{
+  "experiment": "exp1_peeking_inflation",
+  "seed": 42,
+  "num_simulations": 500,
+  "users_per_arm": 10000,
+  "num_peeks": 10,
+  "alpha": 0.05,
+  "fixed_horizon_fp_count": 22,
+  "fixed_horizon_fp_pct": 4.4,
+  "naive_peeking_fp_count": 96,
+  "naive_peeking_fp_pct": 19.2,
+  "obrien_fleming_fp_count": 24,
+  "obrien_fleming_fp_pct": 4.8,
+  "inflation_multiplier": 4.36
+}

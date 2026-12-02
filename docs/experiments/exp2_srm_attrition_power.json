@@ -1,0 +1,57 @@
+{
+  "experiment": "exp2_srm_attrition_power",
+  "seed": 42,
+  "total_users": 20000,
+  "srm_alpha": 0.001,
+  "sweep": [
+    {
+      "skew_pct": 0.0,
+      "trials": 300,
+      "srm_detection_power_pct": 0.0,
+      "naive_false_win_pct": 2.67,
+      "gated_false_win_pct": 2.67
+    },
+    {
+      "skew_pct": 0.5,
+      "trials": 300,
+      "srm_detection_power_pct": 0.33,
+      "naive_false_win_pct": 1.33,
+      "gated_false_win_pct": 1.33
+    },
+    {
+      "skew_pct": 1.0,
+      "trials": 300,
+      "srm_detection_power_pct": 2.67,
+      "naive_false_win_pct": 3.67,
+      "gated_false_win_pct": 3.67
+    },
+    {
+      "skew_pct": 2.0,
+      "trials": 300,
+      "srm_detection_power_pct": 23.67,
+      "naive_false_win_pct": 10.67,
+      "gated_false_win_pct": 7.33
+    },
+    {
+      "skew_pct": 3.0,
+      "trials": 300,
+      "srm_detection_power_pct": 71.0,
+      "naive_false_win_pct": 20.67,
+      "gated_false_win_pct": 6.0
+    },
+    {
+      "skew_pct": 4.0,
+      "trials": 300,
+      "srm_detection_power_pct": 98.0,
+      "naive_false_win_pct": 31.67,
+      "gated_false_win_pct": 1.0
+    },
+    {
+      "skew_pct": 5.0,
+      "trials": 300,
+      "srm_detection_power_pct": 100.0,
+      "naive_false_win_pct": 52.0,
+      "gated_false_win_pct": 0.0
+    }
+  ]
+}

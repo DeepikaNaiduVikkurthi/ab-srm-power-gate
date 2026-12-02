@@ -1,0 +1,45 @@
+{
+  "experiment": "exp3_power_and_type_m",
+  "seed": 42,
+  "baseline_rate": 0.08,
+  "true_relative_lift_pct": 5.0,
+  "analytical_required_per_arm_80pct": 73853,
+  "sweep": [
+    {
+      "users_per_arm": 1000,
+      "empirical_power_pct": 6.5,
+      "mean_significant_lift_pct": 42.49,
+      "type_m_exaggeration_ratio": 8.5
+    },
+    {
+      "users_per_arm": 2500,
+      "empirical_power_pct": 8.0,
+      "mean_significant_lift_pct": 24.86,
+      "type_m_exaggeration_ratio": 4.97
+    },
+    {
+      "users_per_arm": 5000,
+      "empirical_power_pct": 10.5,
+      "mean_significant_lift_pct": 16.94,
+      "type_m_exaggeration_ratio": 3.39
+    },
+    {
+      "users_per_arm": 10000,
+      "empirical_power_pct": 16.75,
+      "mean_significant_lift_pct": 13.1,
+      "type_m_exaggeration_ratio": 2.62
+    },
+    {
+      "users_per_arm": 25000,
+      "empirical_power_pct": 37.5,
+      "mean_significant_lift_pct": 8.05,
+      "type_m_exaggeration_ratio": 1.61
+    },
+    {
+      "users_per_arm": 75000,
+      "empirical_power_pct": 80.25,
+      "mean_significant_lift_pct": 5.49,
+      "type_m_exaggeration_ratio": 1.1
+    }
+  ]
+}
