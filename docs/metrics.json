@@ -1,0 +1,106 @@
+{
+  "metrics": {
+    "tests_total": 70,
+    "coverage_line_pct": 100.0,
+    "num_simulations": 500,
+    "fixed_fp_pct": 4.4,
+    "naive_peeking_fp_pct": 19.2,
+    "obf_fp_pct": 4.8,
+    "peeking_inflation_mult": 4.36,
+    "srm_power_05_pct": 0.33,
+    "srm_power_20_pct": 23.67,
+    "srm_power_30_pct": 71.0,
+    "srm_power_40_pct": 98.0,
+    "srm_power_50_pct": 100.0,
+    "naive_false_win_50_pct": 52.0,
+    "gated_false_win_50_pct": 0.0,
+    "naive_false_win_30_pct": 20.67,
+    "gated_false_win_30_pct": 6.0,
+    "required_per_arm_80pct": 73853,
+    "power_1k_pct": 6.5,
+    "type_m_1k": 8.5,
+    "power_10k_pct": 16.75,
+    "type_m_10k": 2.62,
+    "power_75k_pct": 80.25,
+    "type_m_75k": 1.1
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "num_simulations": [
+      "{} null A/A experiments"
+    ],
+    "fixed_fp_pct": [
+      "{}% fixed-horizon"
+    ],
+    "naive_peeking_fp_pct": [
+      "{}% under daily peeking"
+    ],
+    "obf_fp_pct": [
+      "{}% with O'Brien-Fleming"
+    ],
+    "peeking_inflation_mult": [
+      "{}x Type I error inflation"
+    ],
+    "srm_power_05_pct": [
+      "{}% SRM power at 0.5% skew"
+    ],
+    "srm_power_20_pct": [
+      "{}% SRM power at 2.0% skew"
+    ],
+    "srm_power_30_pct": [
+      "{}% SRM power at 3.0% skew"
+    ],
+    "srm_power_40_pct": [
+      "{}% SRM power at 4.0% skew"
+    ],
+    "srm_power_50_pct": [
+      "{}% SRM power at 5.0% skew"
+    ],
+    "naive_false_win_50_pct": [
+      "{}% naive false wins at 5.0% skew"
+    ],
+    "gated_false_win_50_pct": [
+      "{}% gated false wins at 5.0% skew"
+    ],
+    "naive_false_win_30_pct": [
+      "{}% naive false wins at 3.0% skew"
+    ],
+    "gated_false_win_30_pct": [
+      "{}% gated false wins at 3.0% skew"
+    ],
+    "required_per_arm_80pct": [
+      "{} users per arm"
+    ],
+    "power_1k_pct": [
+      "{}% power at 1,000/arm"
+    ],
+    "type_m_1k": [
+      "{}x Type-M exaggeration at 1,000/arm"
+    ],
+    "power_10k_pct": [
+      "{}% power at 10,000/arm"
+    ],
+    "type_m_10k": [
+      "{}x Type-M exaggeration at 10,000/arm"
+    ],
+    "power_75k_pct": [
+      "{}% power at 75,000/arm"
+    ],
+    "type_m_75k": [
+      "{}x Type-M at 75,000/arm"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-srm-gate-before-metric-inference.md",
+    "docs/adr/ADR-002-obrien-fleming-spending-over-naive-peeking.md",
+    "docs/adr/ADR-003-offline-bernoulli-simulation-boundary.md"
+  ],
+  "note": "Every value is produced by running the test suite and deterministic experiments."
+}
