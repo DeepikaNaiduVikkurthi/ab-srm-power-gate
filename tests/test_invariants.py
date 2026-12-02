@@ -82,9 +82,9 @@ class TestStatisticalInvariants(unittest.TestCase):
         n01 = required_sample_size_per_arm(0.08, 0.05, alpha=0.01)
         self.assertGreater(n01, n05)
 
-    def test_required_sample_size_for_8pct_baseline_5pct_mde_is_around_47k(self) -> None:
+    def test_required_sample_size_for_8pct_baseline_5pct_mde_is_around_74k(self) -> None:
         n = required_sample_size_per_arm(0.08, 0.05, alpha=0.05, power=0.80)
-        self.assertTrue(45000 <= n <= 50000)
+        self.assertTrue(70000 <= n <= 78000)
 
     def test_obrien_fleming_first_look_gets_stricter_with_more_total_looks(self) -> None:
         p5 = obrien_fleming_boundary_p(1, 5, 0.05)
