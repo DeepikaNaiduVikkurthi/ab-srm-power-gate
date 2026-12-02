@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ab-srm-power-gate"
+version = "1.0.0"
+description = "Production A/B experimentation guardrails for Sample-Ratio Mismatch (SRM), O'Brien-Fleming sequential peeking control, and Type-M power auditing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Deepika Naidu Vikkurthi", email = "deepika.naiduv@mycvcareer.com"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pyyaml>=6.0"]
+ui = ["streamlit>=1.35.0"]
+viz = ["matplotlib>=3.8.0", "pillow>=10.0.0"]
+
+[project.scripts]
+ab-srm-power-gate = "ab_srm_power_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

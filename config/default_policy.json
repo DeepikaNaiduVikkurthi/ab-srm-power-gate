@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "experiment": {
+    "num_simulations": 500,
+    "users_per_arm": 10000,
+    "baseline_rate": 0.08,
+    "num_peeks": 10,
+    "expected_split": 0.50
+  },
+  "gates": {
+    "alpha": 0.05,
+    "srm_alpha": 0.001,
+    "target_power": 0.80,
+    "mde_relative": 0.05
+  }
+}
